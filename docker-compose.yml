@@ -1,0 +1,11 @@
+services:
+  web:
+    build: .
+    container_name: quick-tools
+    ports:
+      - "8501:8501"
+    volumes:
+      - .:/app
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
