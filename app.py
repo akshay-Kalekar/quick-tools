@@ -115,25 +115,14 @@ Select a tool from the sidebar navigation to get started, or explore the feature
 """)
 
 # Dashboard Grid Cards
-col1, col2 = st.columns(2, gap="large")
+if st.button("📹 Video Frame Extractor", use_container_width=True, key="btn_video"):
+    st.switch_page("pages/1_Video_Frame_Extractor.py")
 
-with col1:
-    if st.button("📹 Video Frame Extractor", use_container_width=True, key="btn_video"):
-        st.switch_page("pages/1_Video_Frame_Extractor.py")
-    st.markdown("""
-    Slices local video files into distinct image frames. Features multiple extraction modes (Interval-based, FPS-based, and exact count limits), range duration trimming, and in-memory ZIP package compiling.
-    
-    **Features:** MP4/MOV/WebM support • JPEG/PNG outputs • ZIP downloads
-    """)
+st.markdown("""
+Slices local video files into distinct image frames. Features multiple extraction modes (Interval-based, FPS-based, and exact count limits), range duration trimming, and in-memory ZIP package compiling.
 
-with col2:
-    if st.button("👤 MediaPipe Privacy Shield", use_container_width=True, key="btn_privacy"):
-        st.switch_page("pages/2_MediaPipe_Privacy_Shield.py")
-    st.markdown("""
-    AI-driven anonymizer that detects faces and applies live privacy filters (Gaussian blur, color boxes, neon pixelation). Evaluates upper-body landmarks to log gestures and postures (hand raises, leaning, T-Pose) with CSV timeline exports.
-    
-    **Features:** Webcam support • Video processing • CSV event logging
-    """)
+**Features:** MP4/MOV/WebM support • JPEG/PNG outputs • ZIP downloads
+""")
 
 # Privacy Assurances Card
 st.markdown("""
