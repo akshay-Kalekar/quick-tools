@@ -115,31 +115,25 @@ Select a tool from the sidebar navigation to get started, or explore the feature
 """)
 
 # Dashboard Grid Cards
-st.markdown("""
-<div class="dashboard-grid">
-    <div class="dashboard-card">
-        <div class="card-icon">📹</div>
-        <div class="card-title"><span class="card-title-link">Video Frame Extractor</span></div>
-        <div class="card-desc">
-            Slices local video files into distinct image frames. Features multiple extraction modes (Interval-based, FPS-based, and exact count limits), range duration trimming, and in-memory ZIP package compiling.
-        </div>
-        <div style='font-size: 0.85rem; opacity: 0.6;'>
-            <strong>Features:</strong> MP4/MOV/WebM support • JPEG/PNG outputs • ZIP downloads
-        </div>
-    </div>
+col1, col2 = st.columns(2, gap="large")
+
+with col1:
+    if st.button("📹 Video Frame Extractor", use_container_width=True, key="btn_video"):
+        st.switch_page("pages/1_Video_Frame_Extractor.py")
+    st.markdown("""
+    Slices local video files into distinct image frames. Features multiple extraction modes (Interval-based, FPS-based, and exact count limits), range duration trimming, and in-memory ZIP package compiling.
     
-    <div class="dashboard-card">
-        <div class="card-icon">👤</div>
-        <div class="card-title"><span class="card-title-link">MediaPipe Privacy Shield</span></div>
-        <div class="card-desc">
-            AI-driven anonymizer that detects faces and applies live privacy filters (Gaussian blur, color boxes, neon pixelation). Evaluates upper-body landmarks to log gestures and postures (hand raises, leaning, T-Pose) with CSV timeline exports.
-        </div>
-        <div style='font-size: 0.85rem; opacity: 0.6;'>
-            <strong>Features:</strong> Webcam support • Video processing • CSV event logging
-        </div>
-    </div>
-</div>
-""", unsafe_allow_html=True)
+    **Features:** MP4/MOV/WebM support • JPEG/PNG outputs • ZIP downloads
+    """)
+
+with col2:
+    if st.button("👤 MediaPipe Privacy Shield", use_container_width=True, key="btn_privacy"):
+        st.switch_page("pages/2_MediaPipe_Privacy_Shield.py")
+    st.markdown("""
+    AI-driven anonymizer that detects faces and applies live privacy filters (Gaussian blur, color boxes, neon pixelation). Evaluates upper-body landmarks to log gestures and postures (hand raises, leaning, T-Pose) with CSV timeline exports.
+    
+    **Features:** Webcam support • Video processing • CSV event logging
+    """)
 
 # Privacy Assurances Card
 st.markdown("""
